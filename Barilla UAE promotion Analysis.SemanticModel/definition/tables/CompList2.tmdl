@@ -1,0 +1,25 @@
+table CompList2
+	lineageTag: bdaa2cfc-3346-453b-ae07-6ec2a120a98d
+
+	column BrandName
+		lineageTag: dd7011ce-0920-41fd-8c76-930bf5177b5a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [BrandName]
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarchyConcat
+		lineageTag: 774501af-7c16-4ed3-98dd-edf4c0456fec
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [HierarchyConcat]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CompList2-d0af47a2-068b-49e0-880a-c42f4322c6aa = calculated
+		mode: import
+		source = DISTINCT(SELECTCOLUMNS(FILTER('Barilla Summary','Barilla Summary'[Flag] = "Competitor"),"BrandName",[brandname],"HierarchyConcat",[HierarchyConcat]))
+
+	annotation PBI_Id = 15e6b69f8d774477b490ad7876e55757
+

@@ -1,0 +1,17 @@
+table FilteredCategory
+	lineageTag: b67d047d-5bdc-4fd7-b1ae-86fe4162818a
+
+	column HierarchyConcat
+		lineageTag: 3a5420c4-9561-4ae0-9909-1259c45ae6f8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [HierarchyConcat]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FilteredCategory-5867bf6e-1f20-416c-a843-fb2dc2eeebeb = calculated
+		mode: import
+		source = Distinct(SELECTCOLUMNS('Barilla Summary',"HierarchyConcat",[HierarchyConcat]))
+
+	annotation PBI_Id = 5046e39f1e194092a7795ce9a1013fea
+

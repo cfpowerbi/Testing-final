@@ -1,0 +1,146 @@
+table L4WeekInsights
+	lineageTag: 0d1ae5a7-6942-420c-b5a7-35aaf6579cc4
+
+	column InsightType
+		dataType: string
+		lineageTag: 7c7b3929-ed98-4e31-82dc-7ca18a855c70
+		summarizeBy: none
+		sourceColumn: InsightType
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: fa99aa2d-8950-4a73-a693-cb825dd8992d
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column BrandName
+		dataType: string
+		lineageTag: d6fe1599-e5ff-4e80-9ac8-859922f70a21
+		summarizeBy: none
+		sourceColumn: BrandName
+
+		annotation SummarizationSetBy = Automatic
+
+	column MyBrand
+		dataType: string
+		lineageTag: 9a20b75c-9a0b-4114-a34a-ade499525c4e
+		summarizeBy: none
+		sourceColumn: MyBrand
+
+		annotation SummarizationSetBy = Automatic
+
+	column InsightType2
+		dataType: string
+		lineageTag: 4ad464d5-58ad-47fe-a00b-8e6184e67c10
+		summarizeBy: none
+		sourceColumn: InsightType2
+
+		annotation SummarizationSetBy = Automatic
+
+	column RetailerName
+		dataType: string
+		lineageTag: d6815f63-129e-4074-a0b8-c5ec15d4a303
+		summarizeBy: none
+		sourceColumn: RetailerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latest4Weeks
+		dataType: double
+		lineageTag: f73abb8f-241e-4872-baf9-ac2700ffdadf
+		summarizeBy: sum
+		sourceColumn: Latest4Weeks
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Latest52Weeks
+		dataType: double
+		lineageTag: f4e5a58b-80c4-463e-90de-f21fd0f61f65
+		summarizeBy: sum
+		sourceColumn: Latest52Weeks
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Diff
+		dataType: double
+		lineageTag: a78c31d9-7b09-422d-8332-e2c732fe4961
+		summarizeBy: sum
+		sourceColumn: Diff
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InsightDetail
+		dataType: string
+		lineageTag: cd39ed66-5d1b-476f-a25f-080d63313d0a
+		summarizeBy: none
+		sourceColumn: InsightDetail
+
+		annotation SummarizationSetBy = Automatic
+
+	column Change
+		dataType: string
+		lineageTag: 52308039-f4b3-477f-8d2b-a15398e6c300
+		summarizeBy: none
+		sourceColumn: Change
+
+		annotation SummarizationSetBy = Automatic
+
+	column AS_AbsChanges = IF('L4WeekInsights'[InsightType] = "Change in Latest 4 weeks Activity Share",ABS([Diff]),0)
+		formatString: 0.00
+		lineageTag: 449b3123-3799-4412-9d78-2d05b47a97f9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column PI_AbsChange = IF('L4WeekInsights'[InsightType] = "Change in Latest 4 weeks Price Index",ABS([Diff]),0)
+		formatString: 0.0
+		lineageTag: d7ee6f19-e63a-4974-b465-f191785a5007
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekvar
+		dataType: string
+		lineageTag: 73c79a70-6262-4a50-ae78-be4714698d0a
+		summarizeBy: none
+		sourceColumn: Weekvar
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryId
+		dataType: int64
+		formatString: 0
+		lineageTag: 7705057b-c0df-4db3-8d80-89529addb5ac
+		summarizeBy: count
+		sourceColumn: CountryId
+
+		annotation SummarizationSetBy = Automatic
+
+	column BrandType
+		dataType: string
+		lineageTag: 8b6c0cee-a6cc-4063-ae74-f4f1eb98c27f
+		summarizeBy: none
+		sourceColumn: BrandType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition L4WeekInsights-47a4b26c-77b0-4a04-9b47-cea037324078 = m
+		mode: import
+		source =
+				let
+				    Source = Value.NativeQuery(GoogleBigQuery.Database(){[Name="clicflyer-c7f5e"]}[Data], "select * from clicflyer-c7f5e.Analytics_Sandbox.Fine_L4WInsights", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

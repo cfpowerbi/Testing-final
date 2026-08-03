@@ -1,0 +1,37 @@
+table 'Week Management Table'
+	lineageTag: ada19c00-c285-4d87-a00b-9f3783f54109
+
+	column Weeknum
+		dataType: string
+		lineageTag: 7677624e-20bd-4601-876e-912fdef1a89e
+		summarizeBy: none
+		sourceColumn: Weeknum
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateRange
+		dataType: string
+		lineageTag: fbef9069-9a2e-46a5-883f-c8baa5be6ead
+		summarizeBy: none
+		sourceColumn: DateRange
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekvar
+		dataType: string
+		lineageTag: aed376e7-08cb-4088-8eda-5b750fa67ae3
+		summarizeBy: none
+		sourceColumn: Weekvar
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Week Management Table-3a1599b3-7618-4069-827b-cb66fa75fe2c' = m
+		mode: import
+		source =
+				let
+				    Source = Value.NativeQuery(GoogleBigQuery.Database(){[Name="clicflyer-c7f5e"]}[Data], "select distinct Weeknum, DateRange, Weekvar from `clicflyer-c7f5e.AnalyticSolutions.standard_weekmanagementmst`#(lf)where Cast(weeknum as int) >= 202326", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

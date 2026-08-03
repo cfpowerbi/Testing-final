@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "cf110d9e7258beb3275d",
+  "position": {
+    "x": 120.77922077922078,
+    "y": 103.8961038961039,
+    "z": 13000,
+    "height": 31,
+    "width": 175.27272727272728,
+    "tabOrder": 6000
+  },
+  "visualGroup": {
+    "displayName": "Flyer Toggle",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "33f737f710037c5a8021",
+  "position": {
+    "x": 528,
+    "y": 203,
+    "z": 8000,
+    "height": 36,
+    "width": 100,
+    "tabOrder": 15000
+  },
+  "visualGroup": {
+    "displayName": "Discount Button",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

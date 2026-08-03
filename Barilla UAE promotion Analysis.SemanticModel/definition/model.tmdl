@@ -1,0 +1,35 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Price Dropdown Tbl","Regional Flag","Barilla Summary","LatestWeekInsights","L4WeekInsights","Week Management Table","Brand Logo"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_8a295358-55b8-4ff4-9758-802ef3b7f21a
+ref table 'Price Dropdown Tbl'
+ref table MyBrandList
+ref table CompList
+ref table FilteredCategory
+ref table 'Regional Flag'
+ref table CompList2
+ref table 'Barilla Summary'
+ref table 'My Brand SKU List'
+ref table LatestWeekInsights
+ref table L4WeekInsights
+ref table 'Week Management Table'
+ref table 'Brand Logo'
+ref table LocalDateTable_97a73bbb-322e-4506-9696-3e512c018e8f
+ref table LocalDateTable_0bcda1e2-0f4e-4855-b914-d1578a8fa5cb
+ref table LocalDateTable_f1fcd115-daa5-4fbe-b74f-d9762addecae
+ref table LocalDateTable_af3f54bc-c3a8-4c0b-b318-1028a9d08293
+ref table MonthYearSortTable
+
+ref cultureInfo en-US
+

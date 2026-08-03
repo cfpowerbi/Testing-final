@@ -1,0 +1,62 @@
+relationship 4ccfab86-7a90-4766-afee-51519fe03b23
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Barilla Summary'.HierarchyConcat
+	toColumn: FilteredCategory.HierarchyConcat
+
+relationship 3808b042-973f-4bce-9835-88ce2364b81a
+	toCardinality: many
+	fromColumn: 'Barilla Summary'.SKU
+	toColumn: 'My Brand SKU List'.SKU
+
+relationship 5a7d5f39-d8e0-474b-9860-eb28225208ef
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Barilla Summary'.offerstartdate
+	toColumn: LocalDateTable_97a73bbb-322e-4506-9696-3e512c018e8f.Date
+
+relationship 1a4e9add-5d93-461a-87aa-f4ef196f94bd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Barilla Summary'.offerenddate
+	toColumn: LocalDateTable_0bcda1e2-0f4e-4855-b914-d1578a8fa5cb.Date
+
+relationship cc3a152b-c2ba-4968-bc2f-6b6db99f26df
+	toCardinality: many
+	fromColumn: 'Barilla Summary'.isparent
+	toColumn: 'Regional Flag'.RegionalValue
+
+relationship 9f794e3e-9eaf-4ba6-b746-0b90093e73a2
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: LatestWeekInsights.ProductName
+	toColumn: L4WeekInsights.ProductName
+
+relationship 3bacd2f8-0c6a-416e-941f-506a2d30a58f
+	fromColumn: L4WeekInsights.BrandName
+	toColumn: 'Brand Logo'.'Brand Name'
+
+relationship 289cbc6d-39ff-440d-905c-efc5bc273709
+	toCardinality: many
+	fromColumn: CompList2.BrandName
+	toColumn: CompList.BrandName
+
+relationship d37c2ac8-8df6-4a02-ad7c-cfed1310a15d
+	fromColumn: CompList.HierarchyConcat
+	toColumn: FilteredCategory.HierarchyConcat
+
+relationship bc072dda-f922-4c46-b8c8-4365b64173bd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Barilla Summary'.weekstart
+	toColumn: LocalDateTable_f1fcd115-daa5-4fbe-b74f-d9762addecae.Date
+
+relationship c355696a-c5f5-4b49-b439-dfa42c00558e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Barilla Summary'.weekend
+	toColumn: LocalDateTable_af3f54bc-c3a8-4c0b-b318-1028a9d08293.Date
+
+relationship 61d7570d-4c9b-5fbd-ac1e-ec85dc3f545f
+	fromColumn: 'Barilla Summary'.MonthYearBarilla
+	toColumn: MonthYearSortTable.MonthYearBarila
+
+relationship ccbc8308-1a9d-4141-a64a-95707eac903e
+	fromColumn: MyBrandList.HierarchyConcat
+	toColumn: FilteredCategory.HierarchyConcat
+

@@ -1,0 +1,52 @@
+table CompList
+	lineageTag: 38ebd2b2-3406-41f4-af7e-79b35486d5aa
+
+	measure 'Brand Concat' = CONCATENATEX(VALUES('L4WeekInsights'[BrandName]),'L4WeekInsights'[BrandName],", ")
+		lineageTag: 175241f2-0c32-4ea0-bebc-b858d7d46200
+
+	measure SelectedQtyFlag = IF(CALCULATE(MAX('Barilla Summary'[qty])) in VALUES(CompList[Qty]),1,IF(CALCULATE(MAX('Barilla Summary'[qty])) in VALUES(MyBrandList[Qty]),1,0))
+		formatString: 0
+		lineageTag: 280ab700-df21-4eef-a530-f66f2568867e
+
+	measure SelectedPSFlag = IF(CALCULATE(MAX('Barilla Summary'[Unitpacksize])) in VALUES(CompList[Unitpacksize]),1,IF(CALCULATE(MAX('Barilla Summary'[Unitpacksize])) in VALUES(MyBrandList[Unitpacksize]),1,0))
+		formatString: 0
+		lineageTag: a13f2588-c220-40a1-a5d2-35d3ee84ccdf
+
+	column BrandName
+		lineageTag: 167846bf-4828-476d-943b-c8223836be55
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [BrandName]
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarchyConcat
+		lineageTag: e14d633d-394a-473f-bb3c-4f154e7aaa55
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [HierarchyConcat]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unitpacksize
+		lineageTag: 3727acd9-761d-4626-a965-d2fe0f2f0f78
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Unitpacksize]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty
+		lineageTag: a7adfbe7-fb84-49e5-912d-b66555710fbc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Qty]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CompList-5e7650ef-700e-4fed-90cb-9ff17021b3cb = calculated
+		mode: import
+		source = DISTINCT(SELECTCOLUMNS(FILTER('Barilla Summary','Barilla Summary'[Flag] = "Competitor"),"BrandName",[brandname],"HierarchyConcat",[HierarchyConcat],"Unitpacksize",[Unitpacksize],"Qty",[qty]))
+
+	annotation PBI_Id = 022f334aee7a4dd5bd1bfec4e539d268
+

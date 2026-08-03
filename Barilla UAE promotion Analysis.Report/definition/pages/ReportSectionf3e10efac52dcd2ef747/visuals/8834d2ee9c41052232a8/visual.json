@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "8834d2ee9c41052232a8",
+  "position": {
+    "x": 532,
+    "y": 201,
+    "z": 13000,
+    "height": 40.425531914893618,
+    "width": 137.33268280265588,
+    "tabOrder": 6000
+  },
+  "visualGroup": {
+    "displayName": "Custom Avg Button",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "isHidden": true
+}

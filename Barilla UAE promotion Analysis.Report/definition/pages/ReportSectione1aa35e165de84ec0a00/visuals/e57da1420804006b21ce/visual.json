@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "e57da1420804006b21ce",
+  "position": {
+    "x": 107.79220779220779,
+    "y": 45.001787203622072,
+    "z": 12000,
+    "height": 1189.1914146562463,
+    "width": 1161.7283950617284,
+    "tabOrder": 7000
+  },
+  "visualGroup": {
+    "displayName": "Flyer tab slicers",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

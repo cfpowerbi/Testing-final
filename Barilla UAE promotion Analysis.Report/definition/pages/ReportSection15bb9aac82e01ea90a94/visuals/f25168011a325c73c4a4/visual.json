@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "f25168011a325c73c4a4",
+  "position": {
+    "x": 356.39568216429274,
+    "y": 203,
+    "z": 12000,
+    "height": 36.666666666666671,
+    "width": 160,
+    "tabOrder": 7000
+  },
+  "visualGroup": {
+    "displayName": "PPKL Button",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

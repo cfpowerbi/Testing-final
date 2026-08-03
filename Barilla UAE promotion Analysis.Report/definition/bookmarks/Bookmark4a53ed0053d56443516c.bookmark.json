@@ -1,0 +1,103 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "lowest Price ever",
+  "name": "Bookmark4a53ed0053d56443516c",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "286015aa8827b39b10b0",
+      "cb7c2c5eb2a20921e089",
+      "273c063a94b033cd3b5e",
+      "329e80357661e0a69754",
+      "b4cde1976c004a521b10",
+      "2b035c2d03d4900902e6",
+      "db4a567f86a2151da0c0",
+      "bea1d1e202b10d79a551",
+      "6967628ee492d3bbb64e",
+      "dd634610d05a9b715726",
+      "3d1a541098cb30614180",
+      "0b3dab61de0dd55a210b",
+      "b5b09343a807d39cec66",
+      "b51bda27668261662026",
+      "4a64557c896673c322ad",
+      "1e28ec829988de32b805",
+      "bf4ea08ce4a24aad22de",
+      "eb95552b4804558cb66d",
+      "6003bcda147530612638",
+      "a82fab7e3b85a02c9a1d",
+      "e2c7ae4610d501470909",
+      "88f646de050a41d468e1",
+      "be11c49a3a2ca0c7ac8b",
+      "fc12a8cc99480636624b",
+      "6f3400669838551700ec",
+      "60c4f90f7ddc5d499907",
+      "16fd43c1405140db0c68",
+      "f9092d4909406927aa32",
+      "7bed520a4581662da214",
+      "14220531237bbce2eb80",
+      "5048a82645eca808a06a",
+      "1a863fa497e80be37802",
+      "a34d91c58a6c34e61330",
+      "4bd36e36cb72b3c0a060",
+      "a77ba6f024b59db02884",
+      "68e786ca19e3de0e400e"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "ReportSectioncf0de32a53ba9070e2cb",
+    "sections": {
+      "ReportSectioncf0de32a53ba9070e2cb": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "dd634610d05a9b715726": {
+            "isHidden": false
+          },
+          "bea1d1e202b10d79a551": {
+            "isHidden": false
+          },
+          "cb7c2c5eb2a20921e089": {
+            "isHidden": false
+          },
+          "db4a567f86a2151da0c0": {
+            "isHidden": true
+          },
+          "b4cde1976c004a521b10": {
+            "isHidden": false
+          },
+          "2b035c2d03d4900902e6": {
+            "isHidden": false
+          },
+          "286015aa8827b39b10b0": {
+            "isHidden": false
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "visible": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

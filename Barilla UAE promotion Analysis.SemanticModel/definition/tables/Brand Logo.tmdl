@@ -1,0 +1,135 @@
+table 'Brand Logo'
+	lineageTag: 4a9a65d5-7eec-479d-a9a8-b9ea83b9cdf9
+
+	measure 'Average OP_Bob' = CALCULATE(AVERAGE('Barilla Summary'[promoprice]),'Barilla Summary'[promoprice]>0.0,'Barilla Summary'[Yearflag]="Current Year")
+		lineageTag: bee7ff96-9731-4f84-bbc6-78d83ba73570
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average RP Bob' =
+			
+			CALCULATE(AVERAGE('Barilla Summary'[regularprice]),'Barilla Summary'[regularprice]>0.0,'Barilla Summary'[Yearflag]="Current Year")
+		lineageTag: 10ba2ce4-ea68-4a99-9b17-a09887befbd8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'AverageDiscount Bob' = ```
+			CALCULATE(AVERAGE('Barilla Summary'[Discount_percent]),'Barilla Summary'[Discount_percent]>0.0,'Barilla Summary'[Yearflag]="Current Year")
+			
+			```
+		lineageTag: 005a3efe-a936-47e1-a737-e6aafec38c2a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'AveragePPKL Bob' = CALCULATE(AVERAGE('Barilla Summary'[priceperkg_ltr_calculated]),'Barilla Summary'[priceperkg_ltr_calculated]>0.0,'Barilla Summary'[Yearflag]="Current Year")
+		lineageTag: 9b16a966-3a98-4025-83b6-2595b1c19d99
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure LowestPrice_Count = "Lowest Price Ever (" & if(CALCULATE(COUNT('LatestWeekInsights'[ProductName]),ALLEXCEPT('LatestWeekInsights','LatestWeekInsights'[CountryId],'LatestWeekInsights'[Weekvar]),'LatestWeekInsights'[InsightType] = "Lowest ever PricePerUnit")>0,CALCULATE(COUNT('LatestWeekInsights'[ProductName]),ALLEXCEPT('LatestWeekInsights','LatestWeekInsights'[CountryId],'LatestWeekInsights'[Weekvar]),'LatestWeekInsights'[InsightType] = "Lowest ever PricePerUnit"),0)&")"
+		lineageTag: f329b571-d499-45b1-9676-b11d7e893f53
+
+	measure NewOffer_Count = "New Offer Alert! (" & IF(CALCULATE(COUNT('LatestWeekInsights'[ProductName]),ALLEXCEPT('LatestWeekInsights','LatestWeekInsights'[Countryid],'LatestWeekInsights'[Weekvar]),'LatestWeekInsights'[InsightType] = "New Promotion")>0,CALCULATE(COUNT('LatestWeekInsights'[ProductName]),ALLEXCEPT('LatestWeekInsights','LatestWeekInsights'[Countryid],'LatestWeekInsights'[Weekvar]),'LatestWeekInsights'[InsightType] = "New Promotion"),0)&")"
+		lineageTag: cc5ba3be-ad9c-43dd-a697-e4fad760c5aa
+
+	measure 'MyBrand Offer Count' = CALCULATE(distinctcount('Barilla Summary'[Offerid]),'Barilla Summary'[BrandName] in VALUES(MyBrandList[BrandName]))
+		formatString: 0
+		lineageTag: 56e42592-7a15-4a7b-9a72-53b817cf12d6
+
+	measure 'Comp brand Offer Count' = CALCULATE(distinctcount('Barilla Summary'[Offerid]),'Barilla Summary'[BrandName] in VALUES(CompList[BrandName]))
+		formatString: 0
+		lineageTag: 86c34ea6-6e92-4c3f-a241-ee64b432a628
+
+	measure 'MyBrand Average Discount' = CALCULATE(AVERAGE('Barilla Summary'[Discount_percent]),'Barilla Summary'[BrandName] in VALUES(MyBrandList[BrandName]),'Barilla Summary'[Discount_percent]>0)
+		lineageTag: 137f0aba-bd39-433a-8b14-c43e103b7dea
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Comp Brand Average Discount' = CALCULATE(AVERAGE('Barilla Summary'[Discount_percent]),'Barilla Summary'[BrandName] in VALUES(CompList[BrandName]),'Barilla Summary'[Discount_percent]>0)
+		lineageTag: ec074f29-a8a1-4825-9a33-1fb773a96b17
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MyBrand Min Discount' = CALCULATE(MIN('Barilla Summary'[Discount_percent]),'Barilla Summary'[BrandName] in VALUES(MyBrandList[BrandName]),'Barilla Summary'[Discount_percent]>0)
+		lineageTag: 1a9a5d93-1ebf-4deb-aa0e-7a6f2e5fc138
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CompBrand Min Discount' = CALCULATE(MIN('Barilla Summary'[Discount_percent]),'Barilla Summary'[BrandName] in VALUES(CompList[BrandName]),'Barilla Summary'[Discount_percent]>0)
+		lineageTag: cb137d37-e44b-4ac7-bf85-d6ed2506ed5b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Comp brand Max Discount' = CALCULATE(MAX('Barilla Summary'[Discount_percent]),'Barilla Summary'[BrandName] in VALUES(CompList[BrandName]),'Barilla Summary'[Discount_percent]>0)
+		lineageTag: 64a558a0-22e4-43c3-beaf-87713e7822d8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Mybrand Max Discount' = CALCULATE(MAX('Barilla Summary'[Discount_percent]),'Barilla Summary'[BrandName] in VALUES(MyBrandList[BrandName]),'Barilla Summary'[Discount_percent]>0)
+		lineageTag: 3ff4d698-6596-4229-a2f8-f627b470fbf8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MyBrand Average PPKL' = CALCULATE(AVERAGE('Barilla Summary'[Priceperkg_ltr_Calculated]),'Barilla Summary'[BrandName] in VALUES(MyBrandList[BrandName]),'Barilla Summary'[Priceperkg_ltr_Calculated]>0)
+		lineageTag: 0ea6a4d4-3396-4108-83f1-6666ed437808
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CompBrand Average PPKL' = CALCULATE(AVERAGE('Barilla Summary'[Priceperkg_ltr_Calculated]),'Barilla Summary'[BrandName] in VALUES(CompList[BrandName]),'Barilla Summary'[Priceperkg_ltr_Calculated]>0)
+		lineageTag: 463b5b71-a8cf-41d7-b9aa-c38a87ff6e9a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MyBrand Min PPKL' = CALCULATE(MIN('Barilla Summary'[Priceperkg_ltr_Calculated]),'Barilla Summary'[BrandName] in VALUES(MyBrandList[BrandName]),'Barilla Summary'[Priceperkg_ltr_Calculated]>0)
+		lineageTag: e47b36d2-6f53-4fb4-b5a8-acbc507392f4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MyBrand Max PPKL' = CALCULATE(Max('Barilla Summary'[Priceperkg_ltr_Calculated]),'Barilla Summary'[BrandName] in VALUES(MyBrandList[BrandName]),'Barilla Summary'[Priceperkg_ltr_Calculated]>0)
+		lineageTag: 21d68663-4534-42b9-bb91-72b17d1d9b40
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CompBrand Min PPKL' = CALCULATE(MIN('Barilla Summary'[Priceperkg_ltr_Calculated]),'Barilla Summary'[BrandName] in VALUES(CompList[BrandName]),'Barilla Summary'[Priceperkg_ltr_Calculated]>0)
+		lineageTag: 008532ff-cfa9-4090-9abc-5df49520389d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CompBrand Max PPKL' = CALCULATE(Max('Barilla Summary'[Priceperkg_ltr_Calculated]),'Barilla Summary'[BrandName] in VALUES(CompList[BrandName]),'Barilla Summary'[Priceperkg_ltr_Calculated]>0)
+		lineageTag: 4e457f1f-dc73-4509-b29f-25912a70a07f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Dash Line' = ```
+			REPT("|"&UNICHAR(10),20)
+			
+			```
+		lineageTag: 1aff0e23-4de3-42f5-97a2-e01f63d5b39e
+
+	column 'Brand Name'
+		dataType: string
+		lineageTag: 8ee609ec-0fb6-4fcd-8a64-d881a0548c40
+		summarizeBy: none
+		sourceColumn: Brand Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Brand Logo'
+		dataType: string
+		lineageTag: 9dc700b2-9b67-4251-b0d9-2a27bea92216
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: Brand Logo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Brand Logo-0e2c52b4-3ea8-460d-bc0f-5708a852be78' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("tdXBTuMwEAbgV7FyRinigsQt3apoJSoB5UTLYdJM0iGOp7IdSnn6beziqqA9TXvzIfr+ccYeLxZZodVfp6Gj7Cpbe79xd6MRddBgqbnU9IH5sMhXbDHfkql463KDftSBbdGTacLHblToyDxww/l7TXX2drXIpmA7NbXo1kJ+gIIT/U0T+KceNLUstA/KaeVzqAiEcDACuzGx4DmCFauDcaLue1hYlP/kQkfmFO/Q0gqMtOzk/Cz9BaAT2gMZloY9fABpKDWmjAlY6ekeiKPH/afU2xPJe0RbkVSMSDKfodpKOxaMJL7ArpSKwTiKVNdgdmqCmpq1d0u7NNKASB7vW29qBOfVjLtlf319c+vUDBpaSe/gwR2CQtlD2NiSB2MI1D1zpSawO8OOEvqfqDG0aOPW5urRUoWXC4W1dmjUA1Jp6Eu9Mp8jK6onSWlWqHHvPVr1h7klPMcJ+TWGUuhsN7TsopNoSgalD+GeOL5SheaWv8RVfzPpYZ2Bg1o6NCNyKPbtHw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Brand Name" = _t, #"Brand Logo" = _t])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "4305ec056cd4c4004b29",
+  "position": {
+    "x": 112,
+    "y": 832,
+    "z": 18000,
+    "height": 402.00000000000006,
+    "width": 1161.9999999999998,
+    "tabOrder": 13000
+  },
+  "visualGroup": {
+    "displayName": "Brandwise Ret Activities",
+    "groupMode": "ScaleMode"
+  }
+}

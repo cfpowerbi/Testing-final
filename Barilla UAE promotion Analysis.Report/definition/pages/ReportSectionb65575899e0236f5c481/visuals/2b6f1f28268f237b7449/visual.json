@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "2b6f1f28268f237b7449",
+  "position": {
+    "x": 0.53571428571416391,
+    "y": 1240,
+    "z": 3000,
+    "height": 40,
+    "width": 772.85714285714289,
+    "tabOrder": 0
+  },
+  "visualGroup": {
+    "displayName": "ClicFlyer",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

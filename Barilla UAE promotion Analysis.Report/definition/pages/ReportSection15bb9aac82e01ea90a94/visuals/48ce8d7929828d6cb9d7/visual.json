@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "48ce8d7929828d6cb9d7",
+  "position": {
+    "x": 113.61789590940991,
+    "y": 203,
+    "z": 6000,
+    "height": 37.14285714285711,
+    "width": 102.85714285714286,
+    "tabOrder": 5000
+  },
+  "visualGroup": {
+    "displayName": "OP Button",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

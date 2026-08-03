@@ -1,0 +1,75 @@
+table 'My Brand SKU List'
+	lineageTag: 1f3973dd-d854-400f-9773-85aec0f0387a
+
+	column Country
+		lineageTag: 4f8f81fe-3f33-4cff-8e6b-2f535607c989
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Country]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Flag
+		lineageTag: 95248694-d373-4a51-8a93-267792c159ba
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Flag]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		lineageTag: de3d3241-1f11-492e-9132-f04e7c9c7f42
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Brand]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		lineageTag: 38887ff7-a8b6-4d65-914d-7cabb24c7ffd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Product]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Basepack
+		lineageTag: f5628c6a-f4b9-47a5-aebd-287f2017e880
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Basepack]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU = ([Segment]&" "&[Product]&" "&[Basepack])
+		lineageTag: de156c33-2ec8-4381-b180-faeff5666643
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		lineageTag: b47b0e2e-d984-4c2b-8b67-02d4afd56a3d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Segment]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MyBrandSKU2 = IF([Flag] = "My Brand" ,[Segment]&" "&[Product]&" "&[Basepack]," ")
+		lineageTag: a0cbf4e6-9517-4c66-b094-b148a293eb72
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column MyBrandSKU = IF(CALCULATE(MAX('My Brand SKU List'[SKU])) in VALUES('Barilla Summary'[MyBrandSKU2]),IF('My Brand SKU List'[Flag]="My Brand",[Brand]&" "&[Product]&" "&[Basepack],"Common"),"Competitor Exclusive SKU")
+		lineageTag: 838a855d-b87a-4fc6-b21f-aacb97e2d9b2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'My Brand SKU List-3ed85970-7dce-4c84-910c-349482808371' = calculated
+		mode: import
+		source = Distinct(SELECTCOLUMNS('Barilla Summary',"Country",[country],"Flag",[Flag], "Brand", [brandname], "Product",[productname],"Segment",[itemname],"Basepack",[Unitpacksize]))
+
+	annotation PBI_Id = ffc7fe94fa9f45b5b66446908978e187
+

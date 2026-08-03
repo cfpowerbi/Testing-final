@@ -1,0 +1,1048 @@
+table 'Barilla Summary'
+	lineageTag: 64639e98-f36f-4544-a927-dfeb0fb25d5b
+
+	measure 'mybrand %' = DIVIDE(CALCULATE(DISTINCTCOUNT('Barilla Summary'[OfferId]),'Barilla Summary'[Flag]="My Brand",'Barilla Summary'[BrandName] in VALUES(MyBrandList[BrandName]),'Barilla Summary'[yearflag]="Current Year"),[Total Count CY])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 814aeef6-3d97-4e94-8b5e-0161d365fd6c
+
+		changedProperty = FormatString
+
+	measure 'Total Count' = CALCULATE(DISTINCTCOUNT('Barilla Summary'[Offerid]),'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]))
+		formatString: #,0
+		lineageTag: 714a3b8a-465b-4080-92ba-481dc0ddb1ac
+
+		changedProperty = FormatString
+
+	measure 'Average Overall' =
+			SWITCH([SelectedView],
+			"Offer Price", CALCULATE(AVERAGE('Barilla Summary'[promoprice]),'Barilla Summary'[promoprice]>0.0 ,'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]),'Barilla Summary'[Yearflag]="Current Year"),
+			"Regular Price",CALCULATE(AVERAGE('Barilla Summary'[regularprice]),'Barilla Summary'[regularprice] >0.0,'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]),'Barilla Summary'[Yearflag]="Current Year"),
+			"Offer Price Per Kg/Ltr",CALCULATE(AVERAGE('Barilla Summary'[Priceperkg_ltr_Calculated]),'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]),'Barilla Summary'[Priceperkg_ltr_Calculated]>0.0,'Barilla Summary'[Yearflag]="Current Year"),
+			"Discount", CALCULATE(AVERAGE('Barilla Summary'[Discount_percent]),'Barilla Summary'[Discount_percent] > 0.0,'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]),'Barilla Summary'[Yearflag]="Current Year"))
+		lineageTag: 70f0a8dc-79d7-472d-a4ae-2506f7498ddf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average OP' = CALCULATE(AVERAGE('Barilla Summary'[promoprice]),'Barilla Summary'[promoprice]>0.0,'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]),'Barilla Summary'[Yearflag]="Current Year")
+		lineageTag: 172b403f-5695-42cf-be0d-311182f4dc04
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average RP' =
+			
+			CALCULATE(AVERAGE('Barilla Summary'[regularprice]),'Barilla Summary'[regularprice]>0.0,'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]),'Barilla Summary'[Yearflag]="Current Year")
+		lineageTag: cc621248-cb90-43a4-8c88-32668158aa4f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure AverageDiscount = CALCULATE(AVERAGE('Barilla Summary'[Discount]),'Barilla Summary'[Discount_percent]>0.0,'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]),'Barilla Summary'[Yearflag]="Current Year")
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 591e889a-1f16-427d-9cc5-8c904a93b11e
+
+		changedProperty = FormatString
+
+	measure AveragePPKL = CALCULATE(AVERAGE('Barilla Summary'[Priceperkg_ltr_Calculated]),'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]),'Barilla Summary'[Priceperkg_ltr_Calculated]>0.0,'Barilla Summary'[Yearflag]="Current Year")
+		lineageTag: b5a886fa-7dc8-424b-914a-67b574cfb38f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'competitor %' = DIVIDE(CALCULATE(DISTINCTCOUNT('Barilla Summary'[Offerid]),'Barilla Summary'[Yearflag]="Current Year",'Barilla Summary'[BrandName] in ALLSELECTED(CompList2[BrandName])),[Total Count CY])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0848e4ec-7565-4f6f-9325-9e4c25a18937
+
+		changedProperty = FormatString
+
+	measure 'Average BrandOnBrand' =
+			
+			SWITCH([selectedmeasure],
+			"Offer Price",CALCULATE(AVERAGE('Barilla Summary'[PromoPrice]),'Barilla Summary'[PromoPrice]>0,'Barilla Summary'[BrandName] in VALUES(CompList2[BrandName]) || 'Barilla Summary'[BrandName] in VALUES(MyBrandList[BrandName]),'Barilla Summary'[yearflag]="Current Year"),
+			"Regular Price", CALCULATE(AVERAGE('Barilla Summary'[RegularPrice]),'Barilla Summary'[RegularPrice] >0,'Barilla Summary'[brandname] in VALUES(CompList2[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]),'Barilla Summary'[Yearflag]="Current Year"),
+			"Offer Price Per Kg/Ltr",CALCULATE(AVERAGE('Barilla Summary'[Priceperkg_ltr_Calculated]),'Barilla Summary'[Priceperkg_ltr_Calculated]>0,'Barilla Summary'[brandname] in VALUES(CompList2[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]),'Barilla Summary'[Yearflag]="Current Year"),
+			"Discount",CALCULATE(AVERAGE('Barilla Summary'[Discount_percent]),'Barilla Summary'[Discount_percent]>0.0,'Barilla Summary'[brandname] in VALUES(CompList2[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]),'Barilla Summary'[Yearflag]="Current Year")
+			)
+		formatString: 0
+		lineageTag: 14fc1091-6f17-4eba-8be6-1f0e1aa37f6e
+
+		changedProperty = FormatString
+
+	measure 'Average Brandwise' =
+			SWITCH([SelectedView],
+			"Offer Price", calculate(AVERAGE('Barilla Summary'[promoprice]),'Barilla Summary','Barilla Summary'[promoprice]>0),
+			"Regular Price",CALCULATE(AVERAGE('Barilla Summary'[regularprice]),'Barilla Summary'[regularprice] >0),
+			"Offer Price Per Kg/Ltr",CALCULATE(AVERAGE('Barilla Summary'[Priceperkg_ltr_Calculated]),'Barilla Summary'[Priceperkg_ltr_Calculated]>0.0),
+			"Discount", CALCULATE(AVERAGE('Barilla Summary'[Discount_percent]),'Barilla Summary'[Discount_percent] > 0)
+			)
+		lineageTag: d8f44d64-b298-4f6c-9e64-35495fd78652
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure BrandFlag = IF(CALCULATE(MAX('Barilla Summary'[brandname])) in VALUES(CompList[BrandName]),1,IF(CALCULATE(MAX('Barilla Summary'[brandname])) in VALUES(MyBrandList[BrandName]),1,0))
+		formatString: 0
+		lineageTag: 4a0020c6-2ab6-4f0c-aaff-50003705e007
+
+	measure OfferCountCalculated =
+			SWITCH([selectedmeasure],
+			"Offer Price",DISTINCTCOUNT('Barilla Summary'[Offerid]),
+			"Regular Price",DISTINCTCOUNT('Barilla Summary'[Offerid]),
+			"Offer Price Per Kg/Ltr",DISTINCTCOUNT('Barilla Summary'[Offerid]),
+			"Discount",DISTINCTCOUNT('Barilla Summary'[Offerid])
+			
+			)
+		formatString: 0
+		lineageTag: 28cc5afe-cc1c-4cf9-9cba-bd64d1020bee
+
+	measure 'Average ChartLabel' = CONCATENATE("Selected Brand: ",IF(CALCULATE(DISTINCTCOUNT('Barilla Summary'[brandname]), ALLSELECTED('Barilla Summary')) = 1, MIN('Barilla Summary'[brandname]), "All"))
+		lineageTag: c48da30d-0d28-47e9-8232-b0a97193b096
+
+	measure 'Min Values' =
+			SWITCH([selectedmeasure],
+			"Offer Price",calculate(MIN('Barilla Summary'[promoprice]),FILTER('Barilla Summary','Barilla Summary'[promoprice]>0)),
+			"Regular Price", CALCULATE(MIN('Barilla Summary'[regularprice]),FILTER('Barilla Summary','Barilla Summary'[regularprice] >0)),
+			"Offer Price Per Kg/Ltr",CALCULATE(MIN('Barilla Summary'[Priceperkg_ltr_Calculated]),FILTER('Barilla Summary','Barilla Summary'[Priceperkg_ltr_Calculated]>0.0)),
+			"Discount",CALCULATE(MIN('Barilla Summary'[Discount_percent]),FILTER('Barilla Summary','Barilla Summary'[Discount_percent]>0.0)
+			
+			))
+		lineageTag: 42f92c67-efbe-4488-aa83-bd62f82c4b0d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Max Values' =
+			SWITCH([selectedmeasure],
+			"Offer Price",calculate(MAX('Barilla Summary'[promoprice]),FILTER('Barilla Summary','Barilla Summary'[promoprice]>0)),
+			"Regular Price", CALCULATE(MAX('Barilla Summary'[regularprice]),FILTER('Barilla Summary','Barilla Summary'[regularprice] >0)),
+			"Offer Price Per Kg/Ltr",CALCULATE(MAX('Barilla Summary'[Priceperkg_ltr_Calculated]),FILTER('Barilla Summary','Barilla Summary'[Priceperkg_ltr_Calculated]>0.0)),
+			"Discount",CALCULATE(MAX('Barilla Summary'[Discount_percent]),FILTER('Barilla Summary','Barilla Summary'[Discount_percent]>0.0)
+			))
+		lineageTag: 4624b0a0-c2a8-4b32-8250-3f7144ceeddf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Is DistributionChartSelected' =
+			
+			If(AND(CALCULATE(DISTINCTCOUNT('Barilla Summary'[brandname]),ALLSELECTED('Barilla Summary')) = 1,CALCULATE(DISTINCTCOUNT('Barilla Summary'[promoprice]),ALLSELECTED('Barilla Summary')) = 1), 1,0)
+		formatString: 0
+		lineageTag: f6488e51-4c00-439e-ad47-7ec316e7bab1
+
+	measure Activity_1 = CALCULATE(DISTINCTCOUNT('Barilla Summary'[Offerid]))
+		formatString: 0
+		lineageTag: 7e007c82-bb3f-4933-96df-0ed4fe6fe274
+
+	measure 'Activity Share' = [Activity_1]/CALCULATE(DISTINCTCOUNT('Barilla Summary'[Offerid]),ALLSELECTED('Barilla Summary'[brandname]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3f4fe500-91f5-42e2-ab29-3ab7f33bd091
+
+		changedProperty = FormatString
+
+	measure TooltipImg = max('Barilla Summary'[Offerimageurl])
+		lineageTag: cf0904d7-838a-4bbe-9dbf-be50fdbcf23f
+
+	measure 'Is PTAChartSelected' = If(AND(CALCULATE(DISTINCTCOUNT('Barilla Summary'[Flag]),ALLSELECTED('Barilla Summary')) = 1,CALCULATE(DISTINCTCOUNT('Barilla Summary'[Weeknum]),ALLSELECTED('Barilla Summary')) = 1), 1,0)
+		formatString: 0
+		lineageTag: b14e4ce9-4a59-4f98-840b-2a0fb40a0df5
+
+	measure 'Is MatrixSelected' =
+			
+			If(AND(AND(CALCULATE(DISTINCTCOUNT('Barilla Summary'[brandname]),ALLSELECTED('Barilla Summary')) >= 1,CALCULATE(DISTINCTCOUNT('Barilla Summary'[Weeknum]),ALLSELECTED('Barilla Summary')) = 1),CALCULATE(DISTINCTCOUNT('Barilla Summary'[retailername]),ALLSELECTED('Barilla Summary')) = 1), 1,0)
+		formatString: 0
+		lineageTag: 93a07a33-c646-4ea7-9568-f3c11deeb316
+
+	measure 'CurrentYear %' = DIVIDE(CALCULATE(DISTINCTCOUNT('Barilla Summary'[Offerid]),'Barilla Summary'[Yearflag]="Current Year",'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName])),[Total Count CY])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e161a4f0-8c4e-4762-9c2f-e3cb9d8ab618
+
+		changedProperty = FormatString
+
+	measure 'LastYear %' = DIVIDE(CALCULATE(DISTINCTCOUNT('Barilla Summary'[Offerid]),'Barilla Summary'[Yearflag]="Last Year",'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName])),[Total Count LY])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9f08ecde-d5f2-450b-a276-a99e17ec6c76
+
+		changedProperty = FormatString
+
+	measure 'Total Count CY' = CALCULATE(distinctCOUNT('Barilla Summary'[Offerid]),('Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName])),'Barilla Summary'[Yearflag]="Current Year")
+		formatString: #,0
+		lineageTag: ac564693-a288-425b-a8a0-20e661da66c0
+
+		changedProperty = FormatString
+
+	measure 'Total Count LY' = CALCULATE(DISTINCTCOUNT('Barilla Summary'[Offerid]),'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]),FILTER('Barilla Summary','Barilla Summary'[Yearflag]="Last Year"))
+		formatString: 0
+		lineageTag: 072deff1-3e8f-4162-9a62-5efec9feeb4e
+
+	measure 'Average Year on Year' =
+			
+			SWITCH([selectedmeasure],
+			"Offer Price",CALCULATE(AVERAGE('Barilla Summary'[promoprice]),'Barilla Summary'[promoprice]>0.0,'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName])),
+			"Regular Price", CALCULATE(AVERAGE('Barilla Summary'[regularprice]),'Barilla Summary'[regularprice] >0.0, 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName])),
+			"Offer Price Per Kg/Ltr",CALCULATE(AVERAGE('Barilla Summary'[Priceperkg_ltr_Calculated]), 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName])),
+			"Discount",CALCULATE(AVERAGE('Barilla Summary'[Discount_PERCENT]),'Barilla Summary'[Discount_percent]>0.0, 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]))
+			)
+		lineageTag: 2bdcfcf9-e996-4144-bff9-f0981565e3be
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average OP YOY CY' = CALCULATE(AVERAGE('Barilla Summary'[promoprice]),'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]),FILTER('Barilla Summary','Barilla Summary'[Yearflag]="Current Year"))
+		lineageTag: 2e51fecf-473a-495d-9e7d-37a10d8453b4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average OP YOY LY' = CALCULATE(AVERAGE('Barilla Summary'[promoprice]),'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]),FILTER('Barilla Summary','Barilla Summary'[Yearflag]="Last Year"))
+		lineageTag: d6cb9642-5298-4731-8a67-5015fe6648f7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SelectedView = SELECTEDVALUE('Price Dropdown Tbl'[List])
+		lineageTag: 6d450973-9f5d-418e-9986-db67bb10dbea
+
+	measure AverageChartLabel = CONCATENATE("Selected Brand: ",IF(CALCULATE(DISTINCTCOUNT('Barilla Summary'[brandname]), ALLSELECTED('Barilla Summary')) = 1, MIN('Barilla Summary'[brandname]), "All"))
+		lineageTag: 72fa07c0-fab8-46c0-89e0-edfe2b785654
+
+	measure CatgAvg_Discount = "Category Average: " & FORMAT(CALCULATE(AVERAGE('Barilla Summary'[Discount]),'Barilla Summary'[Discount_percent] > 0,'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName])),"0.00%")
+		lineageTag: 29122464-1dac-489c-9dc1-af53bdb69a86
+
+	measure CatgAvg_OP = "Category Average: " & FORMAT(CALCULATE(AVERAGE('Barilla Summary'[promoprice]),'Barilla Summary'[promoprice]>0 ,'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName])),"##.00")
+		lineageTag: 602655c8-e6a2-4ae1-ba54-095d8cebcdcc
+
+	measure CatgAvg_PPKL = ```
+			"Category Average: " & FORMAT(CALCULATE(AVERAGE('Barilla Summary'[Priceperkg_ltr_Calculated]),'Barilla Summary'[Priceperkg_ltr_Calculated]>0.0,'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName])),"##.00")
+			
+			```
+		lineageTag: fe833f81-7937-4fa4-8d64-ad7e4940fc61
+
+	measure CatgAvg_RP = "Category Average: " & FORMAT(CALCULATE(AVERAGE('Barilla Summary'[regularprice]),'Barilla Summary'[regularprice] >0,'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName])),"##.00")
+		lineageTag: 70b91ff0-f258-4681-bb26-799e029c0ce0
+
+	measure OS_BoBChartSubTitle = "Selected competitor: "&SELECTEDVALUE(CompList2[BrandName])
+		lineageTag: d84cafc5-8642-46dd-a882-de06afc93116
+
+	measure 'Average OP YOY' = CALCULATE(AVERAGE('Barilla Summary'[promoprice]),'Barilla Summary'[promoprice]>0.0,'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]))
+		lineageTag: 36bf40c3-a3eb-4823-9742-a46c33ff176c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average RP YOY' =
+			
+			CALCULATE(AVERAGE('Barilla Summary'[regularprice]),'Barilla Summary'[regularprice]>0.0,'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]))
+		lineageTag: 708eef16-a4b2-41eb-a7fb-4ac030048823
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'AverageDiscount YOY' = CALCULATE(AVERAGE('Barilla Summary'[Discount]),'Barilla Summary'[Discount_percent]>0.0,'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0a3a8769-edf8-4fb7-a25a-95c15be0e1d2
+
+		changedProperty = FormatString
+
+	measure 'AveragePPKL YOY' = CALCULATE(AVERAGE('Barilla Summary'[Priceperkg_ltr_Calculated]),'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]))
+		lineageTag: 25c7b490-8bfa-460c-89ff-9985b5361a9f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ActivityShareMB = ```
+			[Activity_1]/CALCULATE(DISTINCTCOUNT('Barilla Summary'[Offerid]),ALLSELECTED('Barilla Summary'[retailername],'Barilla Summary'[brandname]))
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 15f2ec23-3ee0-4680-8d94-7eefec8632db
+
+		changedProperty = FormatString
+
+	measure AverageValueAllBrand =
+			SWITCH([SelectedView],
+			"Offer Price", AVERAGE('Barilla Summary'[promoprice]),
+			"Regular Price",CALCULATE(AVERAGE('Barilla Summary'[regularprice]),FILTER('Barilla Summary','Barilla Summary'[regularprice] >0)),
+			"Price Per Unit",AVERAGE('Barilla Summary'[Priceperkg_ltr_Calculated]),
+			"Discount", CALCULATE(AVERAGE('Barilla Summary'[Discount_percent]),FILTER('Barilla Summary','Barilla Summary'[Discount_percent] > 0)))
+		lineageTag: cc2783eb-271b-4097-9e91-f3923c82d7a9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Overall PT' =
+			SWITCH([SelectedView],
+			"Offer Price", CALCULATE(AVERAGE('Barilla Summary'[promoprice]),'Barilla Summary'[promoprice]>0.0 ,'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName])),
+			"Regular Price",CALCULATE(AVERAGE('Barilla Summary'[regularprice]),'Barilla Summary'[regularprice] >0.0,'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName])),
+			"Price Per Kg/Ltr",CALCULATE(AVERAGE('Barilla Summary'[Priceperkg_ltr_Calculated]),'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName])),
+			"Discount", CALCULATE(AVERAGE('Barilla Summary'[Discount_percent]),'Barilla Summary'[Discount_percent] > 0.0,'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName])))
+		lineageTag: 65e6b1e1-08ce-45b7-aefd-224e73c85f03
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average OP PT' = CALCULATE(AVERAGE('Barilla Summary'[promoprice]),'Barilla Summary'[promoprice]>0.0,'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]))
+		lineageTag: 86f7e77c-416b-415b-8577-87691ebe985b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure averages = ```
+			
+			SWITCH([selectedmeasure],"Offer Price",[Average OP PT],
+			"Regular Price", 
+			[Average RP PT],"Offer Price Per Kg/Ltr",[Average PPKL PT],"Discount",
+			[Average Discount PT]
+			)
+			```
+		lineageTag: 4f9b5c5d-903d-44fb-aa92-06a9699c256a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average RP PT' =
+			
+			CALCULATE(AVERAGE('Barilla Summary'[regularprice]),'Barilla Summary'[regularprice]>0.0,'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]))
+		lineageTag: 248ec813-08c0-44b5-b5b3-4970b9ee72a8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average PPKL PT' = CALCULATE(AVERAGE('Barilla Summary'[Priceperkg_ltr_Calculated]),'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]))
+		lineageTag: ce7f81c1-dcbd-4b37-a257-16cbf971389a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Discount PT' = CALCULATE(AVERAGE('Barilla Summary'[Discount_percent]),'Barilla Summary'[Discount_percent]>0.0,'Barilla Summary'[brandname] in VALUES(CompList[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName]),'Barilla Summary'[Yearflag]="Current Year")
+		formatString: 0.00
+		lineageTag: 5e557d61-7e4c-46ca-8527-022ed2b79fb6
+
+	measure 'min op' = calculate(MIN('Barilla Summary'[promoprice]),FILTER('Barilla Summary','Barilla Summary'[promoprice]>0))
+		lineageTag: 4e211acf-71b4-4ff5-a476-cf092948a8a9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'min value rp' = CALCULATE(MIN('Barilla Summary'[regularprice]),FILTER('Barilla Summary','Barilla Summary'[regularprice] >0))
+		lineageTag: 1f292cfe-62d8-4d07-9834-573ad16efe26
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'min value dp' = CALCULATE(MIN('Barilla Summary'[Discount_percent]),FILTER('Barilla Summary','Barilla Summary'[Discount_percent]>0.0))
+		lineageTag: 25074abc-39fd-419f-9f0a-b19bef7dac80
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'min value ppkl' = MIN('Barilla Summary'[Priceperkg_ltr_Calculated])
+		lineageTag: 553f1653-887a-4b1d-85c3-de1e0b478d50
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'max op' = calculate(MAX('Barilla Summary'[promoprice]),FILTER('Barilla Summary','Barilla Summary'[promoprice]>0))
+		lineageTag: 701a5434-db0e-460d-844f-559345035c4a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'max rp' = CALCULATE(MAX('Barilla Summary'[regularprice]),FILTER('Barilla Summary','Barilla Summary'[regularprice] >0))
+		lineageTag: 3ab4eb90-cf37-4261-9840-b80619a348e3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'max ppkl' = MAX('Barilla Summary'[Priceperkg_ltr_Calculated])
+		lineageTag: 0a3da183-098c-4ae1-8822-6a74dd5fc642
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'max dp' = CALCULATE(MAX('Barilla Summary'[Discount_percent]),FILTER('Barilla Summary','Barilla Summary'[Discount_percent]>0.0))
+		lineageTag: 126e546a-89de-43cf-883e-aeb56936c50b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'offerid count' = DISTINCTCOUNT('Barilla Summary'[Offerid])
+		formatString: 0
+		lineageTag: ada2131a-eac7-4184-89ff-b56e7ed9cc70
+
+	measure 'Total Count CY BOB' = CALCULATE(distinctCOUNT('Barilla Summary'[Offerid]),('Barilla Summary'[brandname] in VALUES(CompList2[BrandName]) || 'Barilla Summary'[brandname] in VALUES(MyBrandList[BrandName])),'Barilla Summary'[Yearflag]="Current Year")
+		formatString: 0
+		lineageTag: 2410aece-561a-41e9-95a2-3625fe65f4ab
+
+	measure 'Brand Count2' = IF(CALCULATE(MAX('Barilla Summary'[brandname])) in VALUES(CompList2[BrandName]),1,IF(CALCULATE(MAX('Barilla Summary'[brandname])) in VALUES(MyBrandList[BrandName]),1,0))
+		formatString: 0
+		lineageTag: 7327d961-bdd7-4b66-b9be-7bbc9626c742
+
+	measure 'Total Count CY22' = CALCULATE(distinctCOUNT('Barilla Summary'[Offerid]),'Barilla Summary'[Yearflag]="Current Year")
+		formatString: 0
+		lineageTag: 7bb288dd-79e0-473d-9de5-d5ef83064880
+
+	measure quickTooltipImg = max('LatestWeekInsights'[Offerimageurl])
+		lineageTag: f979cfad-0765-4cf7-b55f-bbcbb44865fa
+
+	measure flyercount_ob = "Total Flyers : "& if(IFERROR(CALCULATE(DISTINCTCOUNT('Barilla Summary'[flyerid])),0)>0,CALCULATE(DISTINCTCOUNT('Barilla Summary'[flyerid])),0)
+		lineageTag: fa41f25c-7526-4e34-a0b4-d7a89806c0cd
+
+	measure Offercount_ob = "Total Offers : "& if(IFERROR(CALCULATE(DISTINCTCOUNT('Barilla Summary'[Offerid])),0)>0,CALCULATE(DISTINCTCOUNT('Barilla Summary'[Offerid])),0)
+		lineageTag: d2a00637-4df1-4664-b41a-76b7753b52d5
+
+	measure flyerpageTooltipImg = max('Barilla Summary'[flyerImageURL])
+		lineageTag: f316be31-2e9b-4484-b603-cbcd146510f4
+		dataCategory: ImageUrl
+
+	measure Mindate = Min('Barilla Summary'[weekstart])
+		formatString: dd/mm/yyyy
+		lineageTag: e90a6d5e-a13e-43d9-9f9d-b4193642f090
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure Maxdate = MAX('Barilla Summary'[weekend])
+		formatString: dd/mm/yyyy
+		lineageTag: 938544c6-875a-474c-a003-9ee6ddc111ba
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure NewOfferImage = SELECTEDVALUE('Barilla Summary'[Name_image])
+		lineageTag: 29e690e3-c0dd-4a9c-a28d-654afceb851c
+
+	measure selected_discount% = SELECTEDVALUE('Barilla Summary'[Discount_percent])
+		lineageTag: 9a05458c-a355-45ae-a508-9d76936fbfb5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure selected_enddate = SELECTEDVALUE('Barilla Summary'[offerenddate])
+		formatString: General Date
+		lineageTag: b577c613-1e80-4152-bb39-945a3d240454
+
+	measure selected_flyername = SELECTEDVALUE('Barilla Summary'[Flyername])
+		lineageTag: 1496f3c5-e46e-409a-8b8c-9e4a76cf00a4
+
+	measure selected_flyerpage = SELECTEDVALUE('Barilla Summary'[PageNo])
+		formatString: 0
+		lineageTag: 3aecdc5e-4ac7-4ca6-a335-89bb2d75c353
+
+	measure selected_offername = SELECTEDVALUE('Barilla Summary'[OfferName])
+		lineageTag: 1263d8ec-bb1e-4d61-a518-f566ad9a111d
+
+	measure selected_offerstartdate = SELECTEDVALUE('Barilla Summary'[offerstartdate])
+		formatString: General Date
+		lineageTag: 245ca3c6-f0bc-42b7-8010-deaec24cd776
+
+	measure selected_promomechanic = SELECTEDVALUE('Barilla Summary'[final_promomechanic])
+		lineageTag: 393fb0a2-fb50-41c0-9d85-91bc9c706750
+
+	measure selected_promoprice = SELECTEDVALUE('Barilla Summary'[promoprice])
+		lineageTag: 52391344-a311-4bc6-bc92-03793d13e10a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure selected_retailer = SELECTEDVALUE('Barilla Summary'[retailername])
+		lineageTag: bc192064-f5b2-453b-8904-9ba6acf74b14
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 3cf24956-9c1c-4185-a9c9-66630ef92b1e
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weeknum
+		dataType: string
+		lineageTag: f494c246-b8fe-4566-9f51-271228523cb9
+		summarizeBy: none
+		sourceColumn: Weeknum
+
+		annotation SummarizationSetBy = Automatic
+
+	column OfferName
+		dataType: string
+		lineageTag: aea8be3d-3e1a-4589-a8fd-1e52d8fc6ded
+		summarizeBy: none
+		sourceColumn: OfferName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: d53735d5-af35-4c34-824a-a2fb2a189ee9
+		summarizeBy: none
+		sourceColumn: Region
+		sortByColumn: regionsort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 3bc1c1b7-9caa-48a2-bf92-c95ddfa3cc8e
+		summarizeBy: sum
+		sourceColumn: qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column combo_packsize
+		dataType: string
+		lineageTag: 909c5581-3733-497b-b673-6133b978002a
+		summarizeBy: none
+		sourceColumn: combo_packsize
+
+		annotation SummarizationSetBy = Automatic
+
+	column combo_qty
+		dataType: string
+		lineageTag: 307d29ff-3053-4784-8f5e-e7a9f34fcf2c
+		summarizeBy: none
+		sourceColumn: combo_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column Flag
+		dataType: string
+		lineageTag: 841b6caa-2982-4d8a-94bf-a2ff99d5af3c
+		summarizeBy: none
+		sourceColumn: Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarchyConcat = 'Barilla Summary'[productname]
+		lineageTag: ab312968-7f34-4a96-8b81-d779a220c9ca
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Custom
+		dataType: string
+		lineageTag: 29cf0e26-436c-4d4e-92e4-032245278f88
+		summarizeBy: none
+		sourceColumn: Custom
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeeknumDup = -1*'Barilla Summary'[Weeknum]
+		lineageTag: e8a7822b-fbad-4bd6-88a1-5193da3d86f6
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Weeknum2 = CONCATENATE("Week",'Barilla Summary'[weeknumdup])
+		lineageTag: 97a16d0d-bd61-44c4-a885-419b0cca1156
+		summarizeBy: none
+		sortByColumn: WeeknumDup
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU = ('Barilla Summary'[itemname]&" "&[Productname]&" "&[Unitpacksize])
+		lineageTag: 57287e61-68a1-4974-90c6-0c0412d2e364
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priceperkg_ltr_Calculated
+		dataType: double
+		formatString: 0.00
+		lineageTag: e0153560-d280-434b-94e2-5860adb22882
+		summarizeBy: sum
+		sourceColumn: Priceperkg_ltr_Calculated
+
+		annotation SummarizationSetBy = Automatic
+
+	column Regular_Priceperkg_ltr_Calculated
+		dataType: double
+		lineageTag: 0736736e-b041-4fb7-9c75-ecb524d710ac
+		summarizeBy: sum
+		sourceColumn: Regular_Priceperkg_ltr_Calculated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Coverage
+		dataType: string
+		lineageTag: fcc04485-ad88-448c-b550-7f0efe3c8a4c
+		summarizeBy: none
+		sourceColumn: Coverage
+
+		annotation SummarizationSetBy = Automatic
+
+	column packsize
+		dataType: string
+		lineageTag: c3050dca-f5f6-407c-aee8-fbbbeed18dbf
+		summarizeBy: none
+		sourceColumn: packsize
+
+		annotation SummarizationSetBy = Automatic
+
+	column unitpacksize
+		dataType: string
+		lineageTag: 529b8e54-0eb2-4af9-93c4-b93a03b0f281
+		summarizeBy: none
+		sourceColumn: unitpacksize
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 70304997-65d4-4c97-833a-7c0117d39567
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLyerid
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ab36d72-ee68-4626-8cba-e330eb686990
+		summarizeBy: sum
+		sourceColumn: FLyerid
+
+		annotation SummarizationSetBy = Automatic
+
+	column Flyername
+		dataType: string
+		lineageTag: a3014196-8c1d-4f7d-8e66-14595d1bc88a
+		summarizeBy: none
+		sourceColumn: Flyername
+
+		annotation SummarizationSetBy = Automatic
+
+	column Offerimageid
+		dataType: int64
+		formatString: 0
+		lineageTag: ac863e23-2c00-42c1-8eed-76851a220506
+		summarizeBy: sum
+		sourceColumn: Offerimageid
+
+		annotation SummarizationSetBy = Automatic
+
+	column Offerid
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a1e98c1-26bc-4a03-8f9c-d3feeddc4073
+		summarizeBy: sum
+		sourceColumn: Offerid
+
+		annotation SummarizationSetBy = Automatic
+
+	column offerstartdate
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 110a9744-597c-4064-aaec-ae1378ec5929
+		summarizeBy: none
+		sourceColumn: offerstartdate
+
+		variation Variation
+			isDefault
+			relationship: 5a7d5f39-d8e0-474b-9860-eb28225208ef
+			defaultHierarchy: LocalDateTable_97a73bbb-322e-4506-9696-3e512c018e8f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column offerenddate
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 54eb17f4-39f8-4663-b9c9-39852cfcfa5c
+		summarizeBy: none
+		sourceColumn: offerenddate
+
+		variation Variation
+			isDefault
+			relationship: 1a4e9add-5d93-461a-87aa-f4ef196f94bd
+			defaultHierarchy: LocalDateTable_0bcda1e2-0f4e-4855-b914-d1578a8fa5cb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Offerimageurl
+		dataType: string
+		lineageTag: 51e67659-7cf8-459d-b93f-aeb573f48fea
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: Offerimageurl
+
+		annotation SummarizationSetBy = Automatic
+
+	column promoprice
+		dataType: double
+		lineageTag: 928a384e-cfea-4087-a28b-8ae9b5e9350f
+		summarizeBy: sum
+		sourceColumn: promoprice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column regularprice
+		dataType: double
+		lineageTag: 2c332283-b420-4949-9f8c-c12d5f5883e4
+		summarizeBy: sum
+		sourceColumn: regularprice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column promoquantity
+		dataType: double
+		lineageTag: 7988fbb5-92d4-4164-ac9f-551ff7945098
+		summarizeBy: sum
+		sourceColumn: promoquantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Offerpriceperpacksize
+		dataType: double
+		lineageTag: 230da831-c803-4a60-bb8c-691dc775e0bf
+		summarizeBy: sum
+		sourceColumn: Offerpriceperpacksize
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column retailerid
+		dataType: int64
+		formatString: 0
+		lineageTag: ed934fb1-e8f3-4636-b9c5-b6e1ca771eb4
+		summarizeBy: sum
+		sourceColumn: retailerid
+
+		annotation SummarizationSetBy = Automatic
+
+	column retailername
+		dataType: string
+		lineageTag: ece1a7eb-69b7-4e1e-9ef0-2f3b9ebef4bd
+		summarizeBy: none
+		sourceColumn: retailername
+
+		annotation SummarizationSetBy = Automatic
+
+	column brandname
+		dataType: string
+		lineageTag: a1d97cb2-2c57-4696-882b-7979d820a03c
+		summarizeBy: none
+		sourceColumn: brandname
+
+		annotation SummarizationSetBy = Automatic
+
+	column itemid
+		dataType: int64
+		formatString: 0
+		lineageTag: 3bc2a902-7cdc-4725-8a94-37b29084b1bd
+		summarizeBy: sum
+		sourceColumn: itemid
+
+		annotation SummarizationSetBy = Automatic
+
+	column itemname
+		dataType: string
+		lineageTag: caf2e9c9-0141-4060-a8fb-9cc0946684a6
+		summarizeBy: none
+		sourceColumn: itemname
+
+		annotation SummarizationSetBy = Automatic
+
+	column brandid
+		dataType: int64
+		formatString: 0
+		lineageTag: 97d44c87-76ff-462c-9b4a-8c4a130728ee
+		summarizeBy: sum
+		sourceColumn: brandid
+
+		annotation SummarizationSetBy = Automatic
+
+	column productid
+		dataType: int64
+		formatString: 0
+		lineageTag: b9a2ec52-3d55-407d-9668-1d4735f6203c
+		summarizeBy: sum
+		sourceColumn: productid
+
+		annotation SummarizationSetBy = Automatic
+
+	column unitpacksizeid
+		dataType: int64
+		formatString: 0
+		lineageTag: e7142fe1-482f-40f5-b2ac-9d67ca12f927
+		summarizeBy: sum
+		sourceColumn: unitpacksizeid
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount
+		dataType: double
+		lineageTag: f05aff60-58a7-483a-904d-98322fe41540
+		summarizeBy: sum
+		sourceColumn: discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Discount_percent = ('Barilla Summary'[discount])*100
+		formatString: 0.00
+		lineageTag: 3fa91a9a-0309-4e71-bfbd-dcd44b40aeb0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekvar
+		dataType: string
+		lineageTag: 69fe0bac-b596-4421-a5d9-8cbc8c0efa0b
+		summarizeBy: none
+		sourceColumn: Weekvar
+
+		annotation SummarizationSetBy = Automatic
+
+	column isparent
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d6fc08c-4930-45af-b42a-c603326189ad
+		summarizeBy: none
+		sourceColumn: isparent
+
+		annotation SummarizationSetBy = Automatic
+
+	column PageNo
+		dataType: int64
+		formatString: 0
+		lineageTag: baf2f3a0-9b85-4989-b2da-7ed3c8fe175b
+		summarizeBy: sum
+		sourceColumn: PageNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column flyerImageURL
+		dataType: string
+		lineageTag: 600856a2-baac-40c4-a7a9-2f71dbd2ade2
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: flyerImageURL
+
+		annotation SummarizationSetBy = Automatic
+
+	column compreseedflyerImageURL
+		dataType: string
+		lineageTag: 6e1d1af6-9989-4ceb-851c-d12ddf37eff5
+		summarizeBy: none
+		sourceColumn: compreseedflyerImageURL
+
+		annotation SummarizationSetBy = Automatic
+
+	column OriginalflyerImageURL
+		dataType: string
+		lineageTag: 515f3147-ba36-4c68-9b15-04e78b7c7415
+		summarizeBy: none
+		sourceColumn: OriginalflyerImageURL
+
+		annotation SummarizationSetBy = Automatic
+
+	column flgaaggs = IF(CALCULATE(MAX('Barilla Summary'[SKU])) in VALUES('My Brand SKU List'[MyBrandSKU2]),1,0)
+		formatString: 0
+		lineageTag: 12ef8f8f-25aa-4e49-b8df-b7698bdaee41
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column MyBrandSKU2 = IF([Flag] = "My Brand" ,[itemname]&" "&[productname]&" "&[unitpacksize]," ")
+		lineageTag: a79cd911-fcc1-4dc0-a048-e4b1bb52a3f5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Yearflag
+		dataType: string
+		lineageTag: cea57aa1-94a4-455c-aa4c-f33608eccc23
+		summarizeBy: none
+		sourceColumn: Yearflag
+
+		annotation SummarizationSetBy = Automatic
+
+	column productname
+		dataType: string
+		lineageTag: 2aa2bf85-0162-48df-a65a-2a07379d2d3b
+		summarizeBy: none
+		sourceColumn: productname
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekstart
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: e36e4bb7-4430-43c3-b37f-7479e0064dd3
+		summarizeBy: none
+		sourceColumn: weekstart
+
+		variation Variation
+			isDefault
+			relationship: bc072dda-f922-4c46-b8c8-4365b64173bd
+			defaultHierarchy: LocalDateTable_f1fcd115-daa5-4fbe-b74f-d9762addecae.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column weekend
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 8bd3271d-5af0-4a6a-bdf7-a2598f98d942
+		summarizeBy: none
+		sourceColumn: weekend
+
+		variation Variation
+			isDefault
+			relationship: c355696a-c5f5-4b49-b439-dfa42c00558e
+			defaultHierarchy: LocalDateTable_af3f54bc-c3a8-4c0b-b318-1028a9d08293.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column MonthYearBarilla =
+			
+			FORMAT
+			([Offerstartdate],
+			"MMM YYYY"
+			)
+		lineageTag: 70bc23fb-4432-4465-9753-e4d501e2967d
+		summarizeBy: none
+		sortByColumn: sortmonthcheck
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortValue =
+			
+			RELATED
+			(MonthYearSortTable[MonthNumber])
+		formatString: 0
+		lineageTag: 66dcd819-8890-4af2-a906-90013bf7a33a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column sortmonthcheck = RELATED(MonthYearSortTable[SortValue])
+		formatString: 0
+		lineageTag: 92fe794d-1ade-4394-b090-ab69d997f579
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name_image = 'Barilla Summary'[OfferName] & " " & 'Barilla Summary'[Offerid]
+		lineageTag: 4aa75699-baa9-43f3-a77b-129d9c4bf0ae
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column SegmentName
+		dataType: string
+		lineageTag: 32da25ab-10e7-4d8a-8b5d-00ef214d3b54
+		summarizeBy: none
+		sourceColumn: SegmentName
+
+		annotation SummarizationSetBy = Automatic
+
+	column final_promoMechanic
+		dataType: string
+		lineageTag: b0c67d99-c104-45bc-8790-5da92800bca0
+		summarizeBy: none
+		sourceColumn: final_promoMechanic
+		sortByColumn: Custom1
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Timeperiod
+		dataType: string
+		lineageTag: 1b94ea29-11ec-4f99-b5bd-e1520d142416
+		summarizeBy: none
+		sourceColumn: Timeperiod
+		sortByColumn: Custom
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Custom1
+		dataType: string
+		lineageTag: 1cfc2349-d05a-4931-acf0-df42b14e09bf
+		summarizeBy: none
+		sourceColumn: Custom1
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekrank
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c737cc0-9dc8-4adf-ac04-d3028a3ef6a3
+		summarizeBy: sum
+		sourceColumn: weekrank
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 684bcc83-9148-4dc7-b5c8-ac6909ff0b52
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column regionsort
+		dataType: string
+		lineageTag: f0a95619-001d-4eb5-9821-7dee79dade38
+		summarizeBy: none
+		sourceColumn: regionsort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Barilla Summary-7d34ff96-91a2-408d-8df8-1fb5dd24ec6d' = m
+		mode: import
+		source = ```
+				let
+				    Source = Value.NativeQuery(GoogleBigQuery.Database([ConnectionTimeout=#duration(200000, 0, 0, 0)]){[Name="clicflyer-c7f5e"]}[Data], "SELECT  distinct#(lf)      case #(lf)#(tab)  when countryid = 3 then 'UAE'#(lf)#(tab)  end as country,#(lf)         Yearflag,        #(lf)         Year,#(lf)        FLyerid,#(lf)        a.Weeknum,#(lf)         weekrank,#(lf)        a.Weekvar,#(lf)        Flyername,#(lf)        Offerimageid,#(lf)        a.Offerid,#(lf)        OfferName,#(lf)        cast(Offerstartdate AS date) AS offerstartdate,#(lf)         cast(OfferEnddate AS date) AS offerenddate,#(lf)         Offerimageurl,#(lf)        promoprice,#(lf)        regularprice,#(lf)        promoquantity,#(lf)        Offerpriceperpacksize,#(lf)        retailerid,#(lf)        retailername,#(lf)        brandname,#(lf)        SegmentId as itemid,PageNo,flyerImageURL,compreseedflyerImageURL,OriginalflyerImageURL,#(lf)        brandid,#(lf)        Region,#(lf)        OfferPriceperKgL as Priceperkg_ltr_Calculated,#(lf)        RegularPriceperKgL as Regular_Priceperkg_ltr_Calculated,#(lf)        productid,#(lf)        case when productid = 805 then 'Spiral Pasta'#(lf)         else productname end as#(lf)         productname,#(lf)         case when productid = 1189 and brandid = 1817 Then 'Pizza & Pasta Sauce'else SegmentName end as SegmentName,#(lf)         SegmentName as itemname,#(lf)          Coverage,#(lf)        #(lf)        BasePacksizeid as unitpacksizeid,#(lf)        BasePacksize as unitpacksize,#(lf)        BasePackqty as qty,#(lf)#(lf)       CASE WHEN AddonPacksize IS NULL THEN '-' ELSE CAST(AddonPacksize AS STRING) END AS  combo_packsize,#(lf)#(lf)       CASE WHEN AddonPackQty IS NULL THEN '-' ELSE CAST(AddonPackQty AS STRING) END AS combo_qty,#(lf)#(lf)       case when PromoMechanicGroup in (""Combo Product (Free)"", ""Combo Product (Bundle)"") then ""Combo Product""#(lf)        else PromoMechanicGroup end as final_promoMechanic,#(lf)        packsize,#(lf)        discount , c.weekstart,c.weekend,#(lf)       case when AnalyticsIsParent = true then 1 else 0 end as isparent,#(lf)      CASE WHEN brandid in(1817)#(lf)#(tab)THEN#(lf)    'My Brand' Else 'Competitor'#(lf)    END AS Flag#(lf)FROM `AnalyticSolutions.PromoAnalysis_tbl_Barilla`  a #(lf)LEFT JOIN clicflyer-c7f5e.AnalyticSolutions.standard_weekmanagement_daily c ON a.Weeknum=c.Weeknum#(lf)#(lf)left join (select distinct a.id as offerid, PageNo,lower('https://imagebloblive.blob.core.windows.net/appimages/flyerpages/'||FlyerImage) as OriginalflyerImageURL,#(lf)lower('https://imagebloblive.blob.core.windows.net/appimages/flyerpages/'||replace(replace(FlyerImage,"".jpg"",""_compressed.jpg""),"".jpeg"",""_compressed.jpeg"")) as compreseedflyerImageURL#(lf),#(lf)lower('https://imagebloblive.blob.core.windows.net/appimages/flyerpages/'||replace(replace(FlyerImage,"".jpg"",""_495x679.jpg""),"".jpeg"",""_495x679.jpeg"")) as flyerImageURL#(lf)#(lf)#(lf) from `clicflyer-c7f5e.clicflyermasterdbsynced_dbo.flyeroffers` a#(lf) left join `clicflyer-c7f5e.clicflyermasterdbsynced_dbo.flyerpages`b on a.flyerpageid=b.id#(lf)#(lf)#(lf)where a.isactive=true) b on a.offerid=b.offerid", null, [EnableFolding=true]),
+				    #"Filtered Rows" = Table.SelectRows(Source, each true),
+				    #"Added Custom" = Table.AddColumn(#"Filtered Rows", "Timeperiod", each let
+				    today = Date.From(DateTime.LocalNow()),
+				    currentYear = Date.Year(today),
+				
+				    // Calculate current year date window
+				    offsetDate = Date.AddDays(today, -7),
+				    weekOffset = 7 - (Date.DayOfWeek(today) + 1),
+				    cy_end_date = Date.AddDays(offsetDate, weekOffset),
+				    cy_start_date = #date(currentYear, 1, 1),
+				
+				    // Calculate last year date window
+				    ly_start_date = Date.AddYears(cy_start_date, -1),
+				    ly_end_date = Date.AddYears(cy_end_date, -1),
+				
+				    // Reference values from the current row
+				    wk = [weekrank],
+				    startDate = [offerstartdate],
+				    yearFlag = [Yearflag],
+				
+				    // Tagging logic
+				    tags = List.RemoveNulls({
+				        if wk > 0 and wk <= 4 then "Latest 4 weeks" else null,
+				        if wk > 0 and wk <= 12 then "Latest 12 weeks" else null,
+				        if wk > 0 and wk <= 52 then "Latest 52 weeks" else null,
+				        if yearFlag = "Current Year" and startDate >= cy_start_date and startDate <= cy_end_date then "YTD" else 
+				        if yearFlag = "Last Year" and startDate >= ly_start_date and startDate <= ly_end_date then "YTD" else
+				        if yearFlag = "Last to Last Year" and startDate >= ly_start_date and startDate <= ly_end_date then "YTD" else null
+				    })
+				in
+				    tags),
+				    #"Expanded Timeperiod" = Table.ExpandListColumn(#"Added Custom", "Timeperiod"),
+				    #"Added Conditional Column" = Table.AddColumn(#"Expanded Timeperiod", "Custom", each if [Timeperiod] = "Latest 4 weeks" then 1 else if [Timeperiod] = "Latest 12 weeks" then 2 else if [Timeperiod] = "Latest 52 weeks" then 4 else 3),
+				    #"Added Conditional Column2" = Table.AddColumn(#"Added Conditional Column", "Custom1", each if [final_promoMechanic] = "Price Cut" then 1 else if [final_promoMechanic] = "Multibuy" then 2 else if [final_promoMechanic] = "Combo Packsize" then 3 else if [final_promoMechanic] = "Percentage Discount" then 4 else 5),
+				    #"Added Index" = Table.AddIndexColumn(#"Added Conditional Column2", "Index", 0, 1, Int64.Type),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Added Index", "regionsort", each if [Region] = "All" then 1 else 2)
+				in
+				    #"Added Conditional Column1"
+				```
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navigation
+

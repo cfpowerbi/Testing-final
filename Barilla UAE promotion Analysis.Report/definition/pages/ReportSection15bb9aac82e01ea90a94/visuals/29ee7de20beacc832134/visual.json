@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "29ee7de20beacc832134",
+  "position": {
+    "x": 112,
+    "y": 256,
+    "z": 17000,
+    "height": 315,
+    "width": 1162,
+    "tabOrder": 11000
+  },
+  "visualGroup": {
+    "displayName": "Brandwise Distr Discount",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

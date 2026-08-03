@@ -1,0 +1,50 @@
+table 'Price Dropdown Tbl'
+	lineageTag: 15bc751f-a75b-4ad1-b7bb-80f4e27bf042
+
+	measure selectedmeasure = SELECTEDVALUE('Price Dropdown Tbl'[List])
+		lineageTag: 0adfdd30-03d8-41dc-83f2-a276504e1889
+
+	column List
+		dataType: string
+		lineageTag: 5ca5e219-960f-442d-b108-0cae2aa01b4a
+		summarizeBy: none
+		sourceColumn: List
+		sortByColumn: Rank
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 0274ff8f-ab70-495e-b8c0-c15094372da5
+		summarizeBy: sum
+		sourceColumn: Rank
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column1
+		dataType: string
+		lineageTag: ea19b788-4ebb-4789-af49-916101a8b659
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Price Dropdown Tbl-77efbd04-9846-48f9-a907-3ae9c0fd61f7' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45W8k9LSy1SCCjKTE5V0lEyBGLHstSixPRUBWSZWJ1opaDU9NKcRIRaIyS1qHIg1Ui6FQKALO90fZ+SIqAWY+xWICsC6XfJLE7OL80rAao2QdIBE1bQUNVUio0FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [List = _t, Rank = _t, Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"List", type text}, {"Rank", Int64.Type}}),
+				    #"Sorted Rows" = Table.Sort(#"Changed Type",{{"Rank", Order.Ascending}})
+				in
+				    #"Sorted Rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

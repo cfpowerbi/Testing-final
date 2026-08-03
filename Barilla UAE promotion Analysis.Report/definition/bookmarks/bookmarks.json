@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "Bookmarkcfb84e2f03432f11d86a",
+      "displayName": "OS",
+      "children": [
+        "Bookmark0ee0560f78d753cf2f02",
+        "Bookmark8bf504415599c7ce53cf",
+        "Bookmark28cbc2927d6cbd12980c",
+        "Bookmark20a493a36e5c1f7858fd"
+      ]
+    },
+    {
+      "name": "Bookmark077a4e7f67d7a4290c04",
+      "displayName": "CP",
+      "children": [
+        "Bookmark226d22b062ba0b666d43",
+        "Bookmark3c3aa650270a01c40656",
+        "Bookmark6d014603d7d650998c6b",
+        "Bookmarkf183a61d420530db1e2c",
+        "Bookmark4edf2e6306b00a70061d",
+        "Bookmarkfe947a24e09a59183427"
+      ]
+    },
+    {
+      "name": "Bookmark1cdfb0fb84008a87c106",
+      "displayName": "My Brand Activities",
+      "children": [
+        "Bookmark620dc01fac0a9c97829e",
+        "Bookmark74039a841d721d0c0929",
+        "Bookmark1cb919d0e1b3ed0443d7",
+        "Bookmark44c41f4cc0cbbab0b0e2"
+      ]
+    },
+    {
+      "name": "Bookmarke1d7f05da04cc9a845ba",
+      "displayName": "Price Trend",
+      "children": [
+        "Bookmarkac131260820a10337ccc",
+        "Bookmark1fc0f5c0ad4619a4b7b1",
+        "Bookmarkc66a3488c7c39ec7a454",
+        "Bookmark05f2500e321b3b1dc706",
+        "Bookmark5f667c155da1d034aa02",
+        "Bookmarkce394b872050a1ac4958"
+      ]
+    },
+    {
+      "name": "Bookmark8e01f64f6f661d1a5f24"
+    },
+    {
+      "name": "Bookmark2de1c119533e4e20517b",
+      "displayName": "Export",
+      "children": [
+        "Bookmark694c4edb2c447a408b7a",
+        "Bookmark8ccd43c9e02f981c0815"
+      ]
+    },
+    {
+      "name": "Bookmark3c7b8ff75ca0114911a4",
+      "displayName": "Quick insights",
+      "children": [
+        "Bookmarkcc57fc60ad0cc9090057",
+        "Bookmarke7349162909a9b040a83",
+        "Bookmark4a53ed0053d56443516c",
+        "Bookmark2e94e8bd3063516cccab",
+        "Bookmark64427b15be48a76e7602"
+      ]
+    },
+    {
+      "name": "Bookmark2a61879ca62a6df928fe",
+      "displayName": "Offer library",
+      "children": [
+        "Bookmark053f1f508c3cc85884d4",
+        "Bookmark5b481470036662d6ab74",
+        "Bookmarke104a854e5147b1c98a4",
+        "Bookmarka6f63c2ab3b0c9a4cd5d",
+        "Bookmarkbd89c220c01332b440eb"
+      ]
+    },
+    {
+      "name": "Bookmark8b108d70fc89117b2573",
+      "displayName": "All Brand Activities",
+      "children": [
+        "Bookmark7047eaa6c94c665553f1",
+        "Bookmark235cb8980a4572b50bd8",
+        "Bookmark52e1cc0ac9b08d431a2c",
+        "Bookmarkbab8f5ca9de7f991edb3",
+        "Bookmarkcf9b1183a59e257e3659",
+        "Bookmark5c553d1049202e3446be"
+      ]
+    },
+    {
+      "name": "Bookmark2bc0bde98d99e494bdc5"
+    },
+    {
+      "name": "Bookmark81b7c08bb0e24fa9f36d"
+    },
+    {
+      "name": "Bookmarke6ad68df5eda54cce048"
+    },
+    {
+      "name": "Bookmarkeeab9582427f2bb7251d"
+    },
+    {
+      "name": "Bookmark8dd1117159b5804df583"
+    },
+    {
+      "name": "Bookmarkc5dee13c5a0bffeba95d"
+    },
+    {
+      "name": "Bookmark824d8b68a3241a3cf142"
+    },
+    {
+      "name": "Bookmark57360358ac1955cbabea"
+    },
+    {
+      "name": "Bookmarka7844f00ab6b132adbfc"
+    },
+    {
+      "name": "Bookmarkedd172590034e957fee6"
+    },
+    {
+      "name": "Bookmarkdf94b9755e5b762a189f"
+    },
+    {
+      "name": "Bookmark1dda7673ff621f58a70e"
+    },
+    {
+      "name": "ed4d9dc0c6052315c351"
+    },
+    {
+      "name": "acc0c9366996c26a27e9"
+    },
+    {
+      "name": "424aa4130c34fc6e1971"
+    }
+  ]
+}

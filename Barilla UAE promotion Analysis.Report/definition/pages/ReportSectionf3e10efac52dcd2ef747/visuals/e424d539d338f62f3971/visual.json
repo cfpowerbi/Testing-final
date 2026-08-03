@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "e424d539d338f62f3971",
+  "position": {
+    "x": 269,
+    "y": 577,
+    "z": 14000,
+    "height": 40.425531914893618,
+    "width": 137.30510595871962,
+    "tabOrder": 4000
+  },
+  "visualGroup": {
+    "displayName": "Indv Line Button ",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

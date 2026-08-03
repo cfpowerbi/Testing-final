@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "a04e11a5f218e036733f",
+  "position": {
+    "x": 122,
+    "y": 577,
+    "z": 15000,
+    "height": 40.425531914893618,
+    "width": 137.9945270571265,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "Avg Line Button",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "db89b5000dbe2e037d33",
+  "position": {
+    "x": 106,
+    "y": 210,
+    "z": 1000,
+    "height": 524.6713503971755,
+    "width": 1174,
+    "tabOrder": 4000
+  },
+  "visualGroup": {
+    "displayName": "BG Shapes",
+    "groupMode": "ScaleMode"
+  }
+}

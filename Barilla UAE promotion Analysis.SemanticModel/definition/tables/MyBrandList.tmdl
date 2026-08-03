@@ -1,0 +1,41 @@
+table MyBrandList
+	lineageTag: 9127b41a-e6f3-4f58-a73c-f1d11ae4eeb1
+
+	column BrandName
+		lineageTag: 3fb2e5e6-cc7f-40ad-8782-0575edfd1600
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [BrandName]
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarchyConcat
+		lineageTag: c7e54f09-767a-4496-bf9e-9b22d82c9fe2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [HierarchyConcat]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unitpacksize
+		lineageTag: 87b991b0-6fe6-48dc-81fd-6c7fe04dbdef
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Unitpacksize]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty
+		lineageTag: 7ed1b8d3-8392-4a85-b322-faeb3f2d0fd1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Qty]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MyBrandList-1e1ba488-851a-4d9b-b32f-31efb1296b21 = calculated
+		mode: import
+		source = DISTINCT(SELECTCOLUMNS(FILTER('Barilla Summary','Barilla Summary'[Flag] = "My Brand"),"BrandName",[brandname],"HierarchyConcat",[HierarchyConcat],"Unitpacksize",[Unitpacksize],"Qty",[qty]))
+
+	annotation PBI_Id = f9709ec08dd543eea9442489c85af483
+

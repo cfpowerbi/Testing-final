@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "085afd60070360092a32",
+  "position": {
+    "x": 226.39568216429279,
+    "y": 203,
+    "z": 7000,
+    "height": 36.666666666666671,
+    "width": 118.33333333333334,
+    "tabOrder": 6000
+  },
+  "visualGroup": {
+    "displayName": "RP Button",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "46d087f0cdd593ebdc9b",
+  "position": {
+    "x": 112,
+    "y": 256,
+    "z": 15000,
+    "height": 315.00000000000006,
+    "width": 1162,
+    "tabOrder": 10000
+  },
+  "visualGroup": {
+    "displayName": "Brandwise Distr RP",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

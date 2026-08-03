@@ -1,0 +1,218 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.2.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY23SU04",
+      "reportVersionAtImport": {
+        "visual": "1.8.79",
+        "report": "2.0.79",
+        "page": "1.3.79"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "NewExecutive",
+      "reportVersionAtImport": {
+        "visual": "1.8.79",
+        "report": "2.0.79",
+        "page": "1.3.79"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "ChicletSlicer1448559807354",
+    "dotPlotByOKViz24930F8B0456488F85D4AF007BF0F855",
+    "PBI_CV_81BBAD08_3ADD_466C_8819_9FACA21A6B8F",
+    "textSearchSlicerF85E2E78BE4A4D7D9F99ED75B5D71C85"
+  ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY23SU04",
+          "path": "BaseThemes/CY23SU04.json",
+          "type": "BaseTheme"
+        },
+        {
+          "name": "NewExecutive",
+          "path": "BuiltInThemes/NewExecutive.json",
+          "type": "CustomTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "All_Brand_Activity2507685389281656.png",
+          "path": "All_Brand_Activity2507685389281656.png",
+          "type": "Image"
+        },
+        {
+          "name": "All_Brand_Activity25924821168121794.png",
+          "path": "All_Brand_Activity25924821168121794.png",
+          "type": "Image"
+        },
+        {
+          "name": "ClicFlyer_Logo3788218063806088.png",
+          "path": "ClicFlyer_Logo3788218063806088.png",
+          "type": "Image"
+        },
+        {
+          "name": "Comp_Pricing2010031054220589919.png",
+          "path": "Comp_Pricing2010031054220589919.png",
+          "type": "Image"
+        },
+        {
+          "name": "Comp_Pricing209009637206184395.png",
+          "path": "Comp_Pricing209009637206184395.png",
+          "type": "Image"
+        },
+        {
+          "name": "Download_icon22275158719659194.png",
+          "path": "Download_icon22275158719659194.png",
+          "type": "Image"
+        },
+        {
+          "name": "Download_icon3078393671437225.png",
+          "path": "Download_icon3078393671437225.png",
+          "type": "Image"
+        },
+        {
+          "name": "Download_icon3752085851248559.png",
+          "path": "Download_icon3752085851248559.png",
+          "type": "Image"
+        },
+        {
+          "name": "Download_icon4039401713755777.png",
+          "path": "Download_icon4039401713755777.png",
+          "type": "Image"
+        },
+        {
+          "name": "Download_icon43704468474089486.png",
+          "path": "Download_icon43704468474089486.png",
+          "type": "Image"
+        },
+        {
+          "name": "Download_icon43982306379587377.png",
+          "path": "Download_icon43982306379587377.png",
+          "type": "Image"
+        },
+        {
+          "name": "Download_icon46667114819099953.png",
+          "path": "Download_icon46667114819099953.png",
+          "type": "Image"
+        },
+        {
+          "name": "Download_icon586344511347421.png",
+          "path": "Download_icon586344511347421.png",
+          "type": "Image"
+        },
+        {
+          "name": "Download_icon6560698630018222.png",
+          "path": "Download_icon6560698630018222.png",
+          "type": "Image"
+        },
+        {
+          "name": "Download_icon8606153550813564.png",
+          "path": "Download_icon8606153550813564.png",
+          "type": "Image"
+        },
+        {
+          "name": "MicrosoftTeams-image_(2)2758043478574088.png",
+          "path": "MicrosoftTeams-image_(2)2758043478574088.png",
+          "type": "Image"
+        },
+        {
+          "name": "MicrosoftTeams-image_(2)6915671953739018.png",
+          "path": "MicrosoftTeams-image_(2)6915671953739018.png",
+          "type": "Image"
+        },
+        {
+          "name": "MicrosoftTeams-image_(2)7880517234513296.png",
+          "path": "MicrosoftTeams-image_(2)7880517234513296.png",
+          "type": "Image"
+        },
+        {
+          "name": "OIP_(1)8924709043716534.jpg",
+          "path": "OIP_(1)8924709043716534.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "Overall_Summary_Final14524679039466104.png",
+          "path": "Overall_Summary_Final14524679039466104.png",
+          "type": "Image"
+        },
+        {
+          "name": "Overall_Summary_Final9117106650428208.png",
+          "path": "Overall_Summary_Final9117106650428208.png",
+          "type": "Image"
+        },
+        {
+          "name": "Price_Trend20989681881624207.png",
+          "path": "Price_Trend20989681881624207.png",
+          "type": "Image"
+        },
+        {
+          "name": "Price_Trend27512498417021074.png",
+          "path": "Price_Trend27512498417021074.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": false,
+    "useDefaultAggregateDisplayName": true
+  },
+  "slowDataSourceSettings": {
+    "isCrossHighlightingDisabled": true,
+    "isSlicerSelectionsButtonEnabled": false,
+    "isFilterSelectionsButtonEnabled": false,
+    "isFieldWellButtonEnabled": false,
+    "isApplyAllButtonEnabled": true
+  }
+}

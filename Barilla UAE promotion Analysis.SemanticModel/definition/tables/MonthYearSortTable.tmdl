@@ -1,0 +1,69 @@
+table MonthYearSortTable
+	lineageTag: a3f40ee7-a2bc-4281-89ed-879d5a725b5d
+
+	column MonthYearBarila
+		lineageTag: f1a51d65-1f31-4d26-972a-122d77477ff6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthYearBarila]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortValue
+		formatString: 0
+		lineageTag: 6c519d77-9580-418f-af37-9df3a335a950
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SortValue]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		formatString: 0
+		lineageTag: 17941ec1-8078-4a1e-9535-5f0863e3738a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthNumber]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MonthYearSortTable = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "MonthYearBarila", STRING,
+				    "SortValue", INTEGER,
+				    "MonthNumber", INTEGER,
+				    {
+				        {"Jan 2023", 202301, 2},
+				        {"Jan 2024", 202401, 14},
+				        {"Feb 2023", 202302, 3},
+				        {"Feb 2024", 202402, 15},
+				        {"Mar 2023", 202303, 4},
+				        {"Mar 2024", 202403, 16},
+				        {"Apr 2023", 202304, 5},
+				        {"Apr 2024", 202404, 17},
+				        {"May 2023", 202305, 6},
+				        {"May 2024", 202405, 18},
+				        {"Jun 2023", 202306, 7},
+				        {"Jun 2024", 202406, 19},
+				        {"Jul 2023", 202307, 8},
+				        {"Jul 2024", 202407, 20},
+				        {"Aug 2023", 202308, 9},
+				        {"Aug 2024", 202408, 21},
+				        {"Sep 2023", 202309, 10},
+				        {"Sep 2024", 202409, 22},
+				        {"Oct 2023", 202310, 11},
+				        {"Oct 2024", 202410, 23},
+				        {"Nov 2022", 202211, 0},
+				        {"Nov 2023", 202311, 12},
+				        {"Nov 2024", 202411, 24},
+				        {"Dec 2022", 202212, 1},
+				        {"Dec 2023", 202312, 13},
+				        {"Dec 2024", 202412, 25}
+				    }
+				)
+
+	annotation PBI_Id = 37f3d6634bc044ac9c0b35e50729770b
+
